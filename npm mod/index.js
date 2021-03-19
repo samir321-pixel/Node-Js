@@ -11,7 +11,7 @@ console.log(chalk.cyanBright.dim("Hello"))
 console.log(chalk.cyanBright.underline.inverse("Hello"))
 console.log(chalk.cyanBright.underline("Hello"))
 
-
+console.log(chalk.cyanBright.underline("Samir"))
 
 const res=val.isEmail("samir@gmail.com");
 
