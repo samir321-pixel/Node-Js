@@ -10,5 +10,9 @@
     "samir"
   ],
   "author": "samir",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^8.2.0",
+    "requests": "^0.3.0"
+  }
 }
