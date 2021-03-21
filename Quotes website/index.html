@@ -18,13 +18,7 @@
         const newQ= document.getElementById("newQ")
         let realData="";
         let quotesData="";
-        const getNewQuotes=()=>{
-            let rnum=Math.floor(Math.random()*10);
-            quotesData=realData[rnum]
-            console.log(quotesData)
-            quotes.innerText=`${quotesData.text}`;
-            quotes.innerText=`${quotesData.author}`;
-        }
+
         const getQuotes=async()=>{
             const api="https://type.fit/api/quotes"
             try{
@@ -35,6 +29,15 @@
             }catch(error){
                 console.log(error);
             }
+        }
+        const getNewQuotes=()=>{
+            let rnum=Math.floor(Math.random()*10);
+            quotesData=realData[rnum]
+            console.log(quotesData)
+            quotes.innerText=`${quotesData.text}`;
+            quotesData.author==null 
+                ?(author.innerText="unknown")
+                : (author.innerText=`${quotesData.author}`)
         }
         newQ.addEventListener("click", getNewQuotes)
         getQuotes();
