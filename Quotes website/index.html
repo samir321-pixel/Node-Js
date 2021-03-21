@@ -9,38 +9,63 @@
         <div id="quotes"></div>
         <div id="author">
         <button id="newQ">New Quotes</button>
+        <button id="tweetme">Tweet</button>
+        <div class="container">
+            <div class="inner">
+                <div class="box">
+                    <p class="number">
+                        <img src="#" alt="tweetme" title="TweetME" id="tweet">
+                    </p>
+                </div>
+                <div class="text">
+                    <i class="start-quote fas fa-quote-left"></i>
+                    <p class="quote" id="quotes">
+                    </p>
+                </div>
+                <label class="button">
+                    <p id="newQ">new Quotes</p>
+                </label>
+            </div>
         </div>
-    </body>
+        </div>
 
-    <script>
-        const quotes=document.getElementById("quotes")
-        const author= document.getElementById("author")
-        const newQ= document.getElementById("newQ")
-        let realData="";
-        let quotesData="";
-
-        const getQuotes=async()=>{
-            const api="https://type.fit/api/quotes"
-            try{
-                let data=await fetch(api);
-                realData=data.json();
-                getNewQuotes();
-                console.log(realData);
-            }catch(error){
-                console.log(error);
+        <script>
+            const quotes=document.getElementById("quotes")
+            const author= document.getElementById("author")
+            const newQ= document.getElementById("newQ")
+            const tweetme= document.getElementById("tweetme")
+    
+            let realData="";
+            let quotesData="";
+            const getNewQuotes=()=>{
+                let rnum=Math.floor(Math.random()*10);
+                quotesData=realData[rnum]
+                console.log(quotesData)
+                quotes.innerText=`${quotesData.text}`;
+                quotesData.author==null 
+                    ?(author.innerText="unknown")
+                    : (author.innerText=`${quotesData.author}`)
             }
-        }
-        const getNewQuotes=()=>{
-            let rnum=Math.floor(Math.random()*10);
-            quotesData=realData[rnum]
-            console.log(quotesData)
-            quotes.innerText=`${quotesData.text}`;
-            quotesData.author==null 
-                ?(author.innerText="unknown")
-                : (author.innerText=`${quotesData.author}`)
-        }
-        newQ.addEventListener("click", getNewQuotes)
-        getQuotes();
-    </script>
+            const getQuotes=async()=>{
+                const api="https://type.fit/api/quotes"
+                try{
+                    let data=await fetch(api);
+                    realData=data.json();
+                    getNewQuotes();
+                    console.log(realData);
+                }catch(error){
+                    console.log(error);
+                }
+            }
+            const tweetNow=()=>{
+                let post=`https://twitter.com/intent/tweet?text="samir"`;
+                window.open(post)
+            }
+            tweetme.addEventListener('click',tweetNow)
+            newQ.addEventListener("click", getNewQuotes)
+            getQuotes();
+        </script>
+    </body>
+   
 </html>
 
