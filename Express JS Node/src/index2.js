@@ -1,16 +1,22 @@
 const exprees=require("express")
 const app=exprees();
-
+const hbs=require("hbs")
 const path=require("path")
-const staticPath=path.join(__dirname, '../public')
-const templateName=path.join(__dirname, '../src/templates')
+//const staticPath=path.join(__dirname, '../public')
+const templateName=path.join(__dirname, '../src/templates/views')
+
+const partialPath=path.join(__dirname, '../src/templates/partials')
+
+
 app.set('view engine', "hbs");
 
 app.set('views', templateName)
+
+hbs.registerPartials(partialPath)
 //app.use(exprees.static(staticPath))
 
 app.get("/", (req,res)=>{
-    res.render('index',{
+    res.render('index2',{
         name:"samir"
     });
 })
