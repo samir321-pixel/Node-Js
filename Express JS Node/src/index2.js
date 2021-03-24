@@ -1,5 +1,8 @@
 const exprees=require("express")
 const app=exprees();
+
+const path=require("path")
+app.use(exprees.static(path.join(__dirname, '../public')))
 app.get("/",(req, res)=>{
     res.send("Hello From Other Side ")
 
