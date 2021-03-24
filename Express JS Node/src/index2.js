@@ -16,10 +16,13 @@ hbs.registerPartials(partialPath)
 //app.use(exprees.static(staticPath))
 
 app.get("/", (req,res)=>{
-    res.render('index2',{
+    res.render('index',{
         name:"samir"
     });
 })
+
+
+
 
 app.get("/about", (req,res)=>{
     res.render('about');
@@ -30,6 +33,16 @@ app.get("/about", (req,res)=>{
 
 // })
 
+app.get("/about/*", (req, res)=>{
+    res.render("404", {
+        error: "Error Occured"
+    })
+})
+app.get("*", (req, res)=>{
+    res.render("404", {
+        error: "Error Occured"
+    })
+})
 app.listen(8000, ()=>{
     console.log("Listen to the port")
 })
