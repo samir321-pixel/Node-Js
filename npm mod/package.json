@@ -9,7 +9,7 @@
   "author": "samir",
   "license": "ISC",
   "dependencies": {
-    "chalk": "^4.1.0",
+    "chalk": "^4.1.2",
     "validator": "^13.5.2"
   }
 }
