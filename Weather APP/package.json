@@ -12,7 +12,7 @@
   "author": "samir",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^8.2.0",
+    "dotenv": "^8.6.0",
     "requests": "^0.3.0"
   }
 }
